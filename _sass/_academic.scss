@@ -7,7 +7,15 @@
   font-display: swap;
 }
 
-html { font-size: 16px; }
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html { font-size: 100%; }
 body {
   display: flex;
   flex-direction: column;
@@ -15,13 +23,15 @@ body {
   padding: 0;
   line-height: 1.65;
 }
-::selection { color: #fff; background: #35614f; }
+::selection { color: #fff; background: $link-color; }
 a { text-underline-offset: .16em; text-decoration-thickness: 1px; }
 a:hover { color: $link-color-hover; }
-a:focus-visible, button:focus-visible { outline: 3px solid #ac7636; outline-offset: 3px; }
-h1, h2, h3 { color: $primary-color; font-weight: 400; }
-h2 { font-size: 1.85rem; }
-h3 { font-size: 1.45rem; }
+a:focus-visible, button:focus-visible { outline: 3px solid $link-color; outline-offset: 3px; }
+.jump-to-content { top: .5rem; left: .5rem; color: $primary-color; }
+.masthead a:focus-visible { outline-color: #b8eef1; }
+h1, h2, h3 { color: $primary-color; font-weight: 620; }
+h2 { font-size: clamp(1.45rem, 2.4vw, 1.8rem); }
+h3 { font-size: 1.35rem; }
 
 #main {
   width: 100%;
@@ -46,8 +56,8 @@ h3 { font-size: 1.45rem; }
     align-content: start;
     gap: 0 clamp(2rem, 5vw, 5rem);
     &::after { display: none; }
-    > .sidebar { align-self: start; margin: 0; }
-    > .page, > .archive { margin: 0; }
+    > .sidebar { grid-area: 1 / 1; align-self: start; margin: 0; }
+    > .page, > .archive { grid-area: 1 / 2; margin: 0; }
     > .page__related { grid-column: 2; }
   }
 }
@@ -56,55 +66,44 @@ h3 { font-size: 1.45rem; }
 }
 
 .page__title {
-  margin: -.08em 0 1.3rem;
-  padding: 0 0 .35em;
-  border-bottom: 1px solid $border-color;
-  position: relative;
-  font: 400 clamp(2.65rem, 5vw, 3.8rem)/1.02 $serif;
-  letter-spacing: -.035em;
+  margin: -.08em 0 1.25rem;
+  font: 650 clamp(2.15rem, calc(1.55rem + 2.25vw), 3.15rem)/1.08 $header-font-family;
+  letter-spacing: -.025em;
+  text-wrap: balance;
   overflow-wrap: break-word;
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 3rem;
-    height: 3px;
-    background: #a97842;
-  }
 }
 .page__content, .archive {
   font-size: 1.04rem;
   overflow-wrap: break-word;
   p { line-height: 1.68; }
   h2:not(.archive__item-title), h3 { margin: 1.3em 0 .4em; padding: 0; border: 0; line-height: 1.18; }
-  li::marker { color: #866332; }
+  li::marker { color: #497286; }
 }
 .page__content blockquote {
   clear: both;
   margin: 1.3rem 0;
   padding: .85rem 1.2rem;
-  border-left: 3px solid #a97842;
-  background: #f0efe6;
+  border-left: 3px solid #477d8d;
+  background: #eef4f6;
   font-style: normal;
   p { margin: 0; }
 }
-.archive .wordwrap { color: #516158; font-size: .94rem; }
+.archive .wordwrap { color: #4c606b; font-size: .94rem; }
 .archive .list__item { padding-right: 0; }
-.archive__item-title { font-family: $serif; font-size: 1.6rem; line-height: 1.15; }
+.archive__item-title { font: 600 clamp(1.2rem, calc(1.06rem + .65vw), 1.48rem)/1.24 $header-font-family; }
 .publication {
   padding: 1.3rem 0;
   border-bottom: 1px solid $border-color;
-  .archive__item-title { margin: 0 0 .5rem; letter-spacing: -.012em; }
+  .archive__item-title { margin: 0 0 .5rem; letter-spacing: -.008em; text-wrap: pretty; }
   // A publication title is plain text even when the pointer is over its resources.
   &:hover .archive__item-title { text-decoration: none; }
 }
 .publication-details {
   margin: 0;
   font-size: .91rem;
-  color: #4e5a53;
+  color: #475c68;
   line-height: 1.75;
-  strong { color: #263c32; }
+  strong { color: #283e4c; }
   em { font-weight: 650; font-style: normal; color: $primary-color; }
   a { display: inline-block; white-space: nowrap; font-size: .87rem; }
   i { font-size: .82em; }
@@ -114,8 +113,8 @@ h3 { font-size: 1.45rem; }
   font: 600 .74rem/1.5 $sans-serif;
   padding: .05rem .45rem;
   border-radius: .25rem;
-  background: #e8ede4;
-  color: #38523e;
+  background: #e6eff2;
+  color: #345669;
 }
 .archive > ul { padding-left: 1.3em; }
 .archive > ul li { padding-left: .2em; margin-bottom: .5em; }
@@ -123,9 +122,9 @@ h3 { font-size: 1.45rem; }
   position: static;
   margin: 0;
   float: none;
-  background: #e9ede5;
-  border-top: 1px solid #ced6ca;
-  color: #48584e;
+  background: #edf2f4;
+  border-top: 1px solid #d5e0e4;
+  color: #485e6a;
   animation: none;
   footer {
     max-width: 72rem;
@@ -139,17 +138,27 @@ h3 { font-size: 1.45rem; }
     > a { font-size: .86rem; font-weight: 600; }
   }
   .page__footer-copyright { font-size: .8rem; }
-  .page__footer-follow ul { display: flex; gap: .6rem; align-items: baseline; }
+  .page__footer-follow ul { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
   .page__footer-follow li { padding: 0; font-size: .76rem; }
 }
 @media (max-width: 52em) {
   #main { padding: 1.4rem 1.15rem 2.5rem; }
+  #main > .page + .sidebar, #main > .archive + .sidebar { margin: 2rem 0 0; }
   .page__footer footer { padding: 1rem 1.15rem; }
+}
+@media (max-width: 20em) {
+  #main { padding-inline: .85rem; }
+  .page__title { font-size: 1.9rem; }
+}
+:target { scroll-margin-block-start: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 @media print {
+  .jump-to-content { display: none; }
   body, #main:has(> .sidebar) { display: block; }
   #main { padding: 0; }
   #main > .sidebar { display: none; }

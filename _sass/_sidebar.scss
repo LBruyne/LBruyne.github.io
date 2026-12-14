@@ -6,11 +6,12 @@
 
 .profile {
   padding: 1.25rem;
-  background: #eef1e9;
-  border: 1px solid #d4dace;
+  background: #eff4f6;
+  border: 1px solid #d6e1e6;
   border-radius: .65rem;
   color: $text-color;
   display: grid;
+  overflow-wrap: anywhere;
   gap: 1.1rem;
 
   .author__avatar img {
@@ -21,10 +22,10 @@
     object-position: 50% 40%;
     border-radius: .3rem;
   }
-  .author__name { font: 400 1.5rem/1.1 $serif; color: $primary-color; text-wrap: balance; }
-  .author__pronouns { margin: .35rem 0 0; font-size: .78rem; color: #56635a; }
+  .author__name { margin: 0; font: 630 1.4rem/1.15 $header-font-family; color: $primary-color; text-wrap: balance; }
+  .author__pronouns { margin: .35rem 0 0; font-size: .78rem; color: #50636e; }
   .author__bio { margin: .6rem 0 0; font-size: .91rem; line-height: 1.5; }
-  &__contact { border-top: 1px solid #cbd3c6; padding-top: .8rem; }
+  &__contact { border-top: 1px solid #ccdbe1; padding-top: .8rem; }
   &__links {
     display: grid;
     gap: .2rem;
@@ -39,9 +40,9 @@
   }
 
   @media (max-width: 52em) {
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: clamp(4rem, 18vw, 5.5rem) minmax(0, 1fr);
     align-items: center;
-    gap: .75rem 1rem;
+    gap: .55rem .85rem;
     padding: 1rem;
     .author__avatar img { aspect-ratio: 1; }
     .author__name { font-size: 1.45rem; }
@@ -49,6 +50,10 @@
     .author__pronouns { margin-top: .15rem; }
     &__contact { grid-column: 1 / -1; padding-top: .65rem; }
     &__links { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .85rem; font-size: .8rem; }
+  }
+  @media (max-width: 18em) {
+    grid-template-columns: minmax(0, 1fr);
+    .author__avatar { max-width: 3.75rem; }
   }
 }
 

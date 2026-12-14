@@ -29,7 +29,7 @@ $calisto                    : "Calisto MT", serif;
 $garamond                   : Garamond, serif;
 
 $global-font-family         : $sans-serif;
-$header-font-family         : $serif;
+$header-font-family         : "Source Sans 3", $sans-serif;
 $caption-font-family        : $serif;
 
 /* type scale */
@@ -53,14 +53,14 @@ $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 $lighter-gray               : mix(#fff, $gray, 90%);
 
-$body-color                 : #fbfaf6;
+$body-color                 : #fbfcfd;
 $background-color           : $body-color;
 $code-background-color      : #fafafa;
 $code-background-color-dark : $light-gray;
-$text-color                 : #303d38;
-$border-color               : #d7dcd2;
+$text-color                 : #273945;
+$border-color               : #d6e0e5;
 
-$primary-color              : #193f36;
+$primary-color              : #193448;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
@@ -94,7 +94,7 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : #206453;
+$link-color                 : #18647a;
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : $link-color;
 $masthead-link-color        : $primary-color;
