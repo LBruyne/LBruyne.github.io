@@ -1,0 +1,198 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Freeman Curriculum Vitae
+% XeLaTeX Template
+% Version 3.0 (September 3, 2021)
+%
+% This template originates from:
+% https://www.LaTeXTemplates.com
+%
+% Authors:
+% Vel (vel@LaTeXTemplates.com)
+% Alessandro Plasmati
+%
+% License:
+% CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+%
+% Build from the repository root with: ruby CV/build.rb
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+	12pt, % Default font size, can be between 8pt and 12pt
+]{resume}
+
+\usepackage{needspace}
+\BeforeBeginEnvironment{rSection}{\Needspace{5\baselineskip}}
+\usepackage{fontspec} % Required for specifying custom fonts under XeLaTeX
+\defaultfontfeatures{Ligatures=TeX} % To support LaTeX ligatures (e.g. `` and --)
+\defaultfontfeatures{Path=Fonts/} % Specify the location of font files
+\newfontfamily{\FA}{FontAwesome} % Create a new font family for FontAwesome icons
+\input{Fonts/fontawesomesymbols-xeluatex.tex} % Load a file to create shortcuts to the icons, see icon examples and their shortcuts in fontawesome.pdf in the Fonts folder
+
+\name{Xuanming (Hins) Liu} % Your name to appear at the top
+
+\address{Yuquan Campus, Zhejiang University} % Main address
+
+\address{Hangzhou, Zhejiang, China} % A secondary address (optional)
+
+\address{
+	\raisebox{-1pt}{\small\faHome}  \href{https://hinsliu.com}{https://hinsliu.com}
+	\quad
+	\raisebox{-1pt}{\small\faEnvelope} \href{mailto:hinsliu@zju.edu.cn}{hinsliu@zju.edu.cn}
+	\quad
+	\raisebox{-1pt}{\small\faGithub} \href{https://github.com/LBruyne}{https://github.com/LBruyne}
+}% Contact information
+
+\begin{document}
+
+\begin{rSection}{Education}
+
+	\textbf{Zhejiang University} \hfill \textbf{Hangzhou, China}
+
+	Fifth-year PhD student in Computer Science \hfill \textit{Sept. 2022 -- present} \\
+	Advised by \textit{Prof. Xiaohu Yang}
+
+	\textbf{Zhejiang University} \hfill \textbf{Hangzhou, China}
+
+	\textit{Bachelor of Engineering (B.Eng.)} in Software Engineering \hfill \textit{Sept. 2018 - June. 2022} \\
+	\textit{Overall GPA:} 3.97/4.0 (90.47/100) \\
+	- Minored in the \textit{Advanced Class of Engineering Education (ACEE Class)} at \textit{Chu Kochen Honors College}, a distinguished program selecting only 40 engineering students annually.
+
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{RESEARCH EXPERIENCE}
+
+	\textbf{Blockchain Research Center, Zhejiang University} \hfill \textit{Sept. 2022 -- present} \\
+	Advised by \textit{Prof. Xiaohu Yang} on blockchain technologies. \\
+	- Focusing primarily on designing efficient constructs and applications for blockchain using zero-knowledge proofs and related techniques.
+
+	\textbf{Security Lab, National University of Singapore} \hfill \textit{Aug. 2024 - Jan. 2025} \\
+	Advised by \textit{Prof. Jiaheng Zhang} on zero-knowledge proofs and AI security. \\
+	- As research assistant working on the theory and application about zero-knowledge proofs and its application.
+
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{Publications}
+\small
+\input{publications.tex}
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{ENTREPRENEURSHIP EXPERIENCE}
+
+	\textbf{MatchUs}\\
+	\textit{Co-founder and the technical lead} \hfill \textit{2021 - 2023} \\
+	- Co-founded this social networking platform designed to connect students with similar interests and personalities, helping them find ideal partners and foster meaningful relationships. \\
+	- The platform has served over 30,000 per users, with 15\% successfully forming meaningful friendships. \\
+	- Currently undergoing an alpha test at Zhejiang University, with plans for expansion to more universities in the future.
+\end{rSection}
+
+\begin{rSection}{WORK EXPERIENCE}
+
+	\textbf{Bytedance Ltd. / Tiktok} \hfill \textbf{Hangzhou, China} \\
+	\textit{Backend development engineer} \hfill \textit{March 2021 - July 2021} \\
+	- Engaged in backend development for a supply-chain management system, utilizing \textit{Java}.
+
+	\textbf{Hyperchain} \hfill \textbf{Hangzhou, China} \\
+	\textit{Blockchain engineer} \hfill \textit{August 2021 - January 2022} \\
+	- Contributed to the development of a WASM virtual machine for blockchain, employing \textit{Golang}.
+
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{Teaching Experience}
+    \textbf{Blockchain and Digital Currency} \hfill \textbf{Zhejiang University}, 2022--2026 \\
+    Teaching assistant and assistant lecturer for five years. Taught Solidity and full-stack DApp development, and designed and graded the
+    \href{https://hinsliu.com/teaching/}{annual programming assignments}.
+    \href{https://github.com/LBruyne/blockchain-course-demos}{Course demos}.
+\end{rSection}
+
+\begin{rSection}{Academic Service}
+    \textbf{Artifact Evaluation Committee Member} \\
+    \href{https://www.usenix.org/conference/usenixsecurity26}{USENIX Security Symposium}, 2026.
+
+    \textbf{Journal Reviewer} \\
+    \textit{Frontiers of Computer Science} and \textit{IEEE Transactions on Information Forensics and Security}.
+
+    \textbf{External Reviewer} \\
+    ACM CCS (2025, 2026), The ACM Web Conference (2025), ASE (2025), and ICSE (2026).
+\end{rSection}
+
+\begin{rSection}{LEADERSHIP}
+	\raggedright
+	\textbf{Vice-President} of the \textit{ZJU Internet Association (ZJUINA)}. \hfill \textit{2022 - 2023} \\
+	\textbf{Core Member} of the \textit{ZJU Blockchain Association (ZJUBCA)}, a student organization with considerable recognition in the global blockchain community. \hfill \textit{2022 - 2024} \\
+	\textbf{Core Contributor} to the organizing of the \textit{Ethereum Hangzhou Hackathon~(ETH Hangzhou)}, a hackathon endorsed by \textit{the Ethereum Foundation}. \hfill \textit{2023}
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{Selected Awards}
+
+	\textbf{Finalist Prize}, {Mathematical Contest in Modeling (MCM)}, 2021.  Awarded to the top 2\% of over 10,000 teams worldwide. \\
+	{Zhejiang Provincial Government Scholarship}, 2019 - 2022. \\
+	{Outstanding Graduates of Zhejiang University}, 2022. \\
+	Received various awards in multiple Web3 hackathons, since 2022 to the present.
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{Selected Softwares and Projects}
+
+	\projectitem
+	{Scalable-Collaborative-zk-SNARKs}
+	{https://github.com/LBruyne/Collaborative-GKR}
+	{2024}
+	{
+		- Two \textit{Rust}-implemented collaborative zk-SNARKs for Libra and HyperPlonk, featuring fully distributed proof generation. The efficiency of these collaborative zk-SNARKs improves the corresponding prover in terms of time and space cost.
+	}
+	\smallskip
+
+	\projectitem
+	{Find-Relevant-CSRankings-Professors}
+	{https://github.com/LBruyne/find-relevant-csrankings-professors}
+	{2024}
+	{
+		- A public goods aimed at helping pre-PhD students find the most suitable graduate advisors. \\
+		- Implemented in \textit{Python}, it automates the search for professors and their publications on CSrankings and Google Scholar, and matches them with students based on the alignment of academic interests.
+	}
+	\smallskip
+
+	\projectitem
+	{InsPilot}
+	{https://github.com/LBruyne/InsPilot}
+	{2023}
+	{
+		- \textit{Fullstack} implementation for InsPilot: a multimodal creative stimulus system that aids designers in generating motivational ideas by leveraging the capabilities of ChatGPT and StableDiffusion.
+
+	}
+	\smallskip
+
+	\projectitem
+	{ZKTI}
+	{https://github.com/Blockchain-Research-Center/zkTI}
+	{2023}
+	{
+		- A \textit{C++}-implemented zero-knowledge truth inference system, creating a framework to enable verifiable crowdsourcing truth inference with the aid of zero-knowledge proofs.
+	}
+	\smallskip
+
+	\projectitem
+	{SiriusDB}
+	{https://github.com/LBruyne/SiriusDB}
+	{2021}
+	{
+		- A \textit{Java}-implemented distributed database system prototype emphasizing availability and fault tolerance, utilizing Zookeeper.
+	}
+
+\end{rSection}
+
+\medskip
+
+\end{document}

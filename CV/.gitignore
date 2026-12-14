@@ -1,0 +1,8 @@
+.vscode/*
+!.vscode/settings.json
+*.aux
+*.log
+*.out
+*.synctex.gz
+/Xuanming Liu.pdf
+.DS_Store

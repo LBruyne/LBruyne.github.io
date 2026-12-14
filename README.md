@@ -5,6 +5,10 @@
 
 Academic Pages is a Github Pages template for academic websites.
 
+## Building the CV
+
+Run `ruby CV/build.rb` to regenerate `files/CV.pdf` from the [CV source](CV/README.md) and the website publication list.
+
 # Getting Started
 
 1. Register a GitHub account if you don't have one and confirm your e-mail (required!)

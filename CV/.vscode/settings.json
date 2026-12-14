@@ -1,0 +1,15 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "build-cv",
+            "command": "ruby",
+            "args": ["%DIR%/build.rb"]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "Build website CV",
+            "tools": ["build-cv"]
+        }
+    ]
+}
