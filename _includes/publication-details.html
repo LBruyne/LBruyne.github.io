@@ -1,7 +1,7 @@
 {% assign publication = include.publication %}
 <p class="archive__item-excerpt">
   <em>{{ publication.venue | escape }}</em> ({{ publication.ccf_rank }}{% if publication.status %}, {{ publication.status }}{% endif %})
-  {% if publication.paper_url %} · <a href="{{ publication.paper_url }}">Paper</a>{% endif %}
-  {% if publication.preprint_url %} · <a href="{{ publication.preprint_url }}">Preprint</a>{% endif %}<br>
+  {% if publication.paper_url %} · <a href="{{ publication.paper_url }}"><i class="fas fa-book-open" aria-hidden="true"></i>&nbsp;Paper</a>{% endif %}
+  {% if publication.preprint_url %} · <a href="{{ publication.preprint_url }}"><i class="fas fa-file-lines" aria-hidden="true"></i>&nbsp;Preprint</a>{% endif %}<br>
   {{ publication.excerpt | markdownify | remove: '<p>' | remove: '</p>' | strip }}
 </p>

@@ -6,7 +6,7 @@ author_profile: true
 ---
 
 {% if site.author.googlescholar %}
-  <div class="wordwrap">Listed in reverse chronological order. You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+  <div class="wordwrap">Listed in reverse chronological order. You can also find my articles on <a href="{{site.author.googlescholar}}"><i class="ai ai-google-scholar" aria-hidden="true"></i>&nbsp;Google Scholar</a>.</div>
 {% endif %}
 
 {% include base_path %}
